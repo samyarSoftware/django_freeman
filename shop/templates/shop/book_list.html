@@ -1,0 +1,140 @@
+{% extends 'parent/base.html' %}
+{% load static %}
+{% load book_tags %}
+{% block title %}لیست محصولات {% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'styles/product_list.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<main class="container">
+
+    <div class="breadcrumb">
+        <a href="#">صفحه اصلی</a> / کتاب‌ها
+    </div>
+
+    <div class="shop">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar__title"> دسته‌بندی کتاب‌ها</div>
+
+            <div class="sidebar__section">
+
+                <h3>دسته‌بندی‌ها</h3>
+
+                <ul class="category-list">
+                    {% for cat in categories %}
+                        <li><a class="category-item" href="#" data-category="{{ cat.name }}">{{ cat.name }}<span>{% books_count cat.name %}</span></a></li>
+                    {% endfor %}
+                </ul>
+
+            </div>
+
+            <div class="sidebar__section">
+
+                <h3>محدوده قیمت</h3>
+
+                <input
+                    type="range"
+                    min="0"
+                    max="1000000"
+                    value="700000"
+                    class="price-filter"
+                >
+
+                <div class="price-filter__text">
+                    <span>۰ تومان</span>
+                    <span>۱,۰۰۰,۰۰۰ تومان</span>
+                </div>
+
+            </div>
+
+            <div class="sidebar__section">
+
+                <h3>وضعیت موجودی</h3>
+
+                <ul class="category-list">
+                    <li><a href="#">فقط کالاهای موجود</a></li>
+                    <li><a href="#">همه محصولات</a></li>
+                </ul>
+            </div>
+        </aside>
+
+
+        <!-- Products -->
+        <section class="products">
+
+            <div class="products__header">
+
+                <div class="products__title">
+                    <h1>کتاب‌ها</h1>
+                    <p>مجموعه‌ای از بهترین کتاب‌ها برای مطالعه</p>
+                </div>
+
+                <div class="products__sort">
+                    <select>
+                        <option>مرتب‌سازی پیش‌فرض</option>
+                        <option>جدیدترین</option>
+                        <option>ارزان‌ترین</option>
+                        <option>گران‌ترین</option>
+                        <option>پرفروش‌ترین</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <div class="products__grid">
+
+            {% for book in books %}
+                <article class="product">
+                    <div class="product__cover">
+                        <img src="{{ book.images.first.image_file.url }}" alt="{{ book.images.first.caption }}" class="product__image">
+                    </div>
+
+                    <h2 class="product__name">{{ book }}</h2>
+                    <p class="product__author">{{ book.writer}}</p>
+                    <div class="product__rating">★ ۴.۷ <span>(۵۳ نظر)</span></div>
+                    <p class="product__price">{{ book.new_price|floatformat:"-2" }}</p>
+                    <button class="product__button">افزودن به سبد خرید</button>
+                </article>
+            {% endfor %}
+            </div>
+            <nav class="pagination" id="pagination" aria-label="صفحه‌بندی">
+                {% include 'includes/pagination.html' with page_obj=books %}
+            </nav>
+        </section>
+
+    </div>
+
+</main>
+
+<script>
+    productsSegment = document.querySelector('.products__grid');
+    categoryItems = document.querySelectorAll('.category-item');
+    categoryItems.forEach(item => {
+        item.addEventListener('click', function (e) {
+            e.preventDefault()
+            let url = "{% url 'shop:book_list' %}" + "?category=" + item.getAttribute('data-category');
+            fetch(url, {
+                method: 'GET',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                }
+            })
+            .then(response => response.text())
+            .then(data => {
+                productsSegment.innerHTML = '';
+                productsSegment.innerHTML = data
+
+            })
+        });
+    })
+</script>
+
+{% endblock %}

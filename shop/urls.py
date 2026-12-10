@@ -3,4 +3,6 @@ from . import views
 
 app_name = 'shop'
 
-urlpatterns = []
+urlpatterns = [
+    path('books/', views.book_list_view, name='book_list'),
+]

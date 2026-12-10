@@ -1,0 +1,13 @@
+{% for book in books %}
+<article class="product">
+    <div class="product__cover">
+        <img src="{{ book.images.first.image_file.url }}" alt="{{ book.images.first.caption }}" class="product__image">
+    </div>
+
+    <h2 class="product__name">{{ book }}</h2>
+    <p class="product__author">{{ book.writer}}</p>
+    <div class="product__rating">★ ۴.۷ <span>(۵۳ نظر)</span></div>
+    <p class="product__price">{{ book.new_price|floatformat:"-2" }}</p>
+    <button class="product__button">افزودن به سبد خرید</button>
+</article>
+{% endfor %}
