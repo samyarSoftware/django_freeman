@@ -3,7 +3,11 @@ from django.urls import reverse
 from django.utils.text import slugify
 from accounts.models import User
 
-# Create your models here.
+
+class ActiveManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(is_active=True)
+
 
 class Category(models.Model):
     name = models.CharField(max_length=255)
@@ -34,6 +38,9 @@ class Book(models.Model):
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="ایجاد شده در")
     updated_at = models.DateTimeField(auto_now=True, verbose_name="بروزرسانی شده در")
 
+    objects = models.Manager()
+    actives = ActiveManager()
+
     @property
     def new_price(self):
         if self.discount:
@@ -53,7 +60,7 @@ class Book(models.Model):
         return f"{self.name}"
 
     def get_absolute_url(self):
-        return reverse('shop:product_detail', kwargs={'id': self.id, 'slug': self.slug})
+        return reverse('shop:book_detail', kwargs={'id': self.id, 'slug': self.slug})
 
     def save(self, *args, **kwargs):
         self.slug = slugify(self.name, allow_unicode=True)

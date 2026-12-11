@@ -1,0 +1,145 @@
+{% extends "parent/base.html" %}
+{% load static %}
+{% load humanize %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'styles/book_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<main class="product-detail">
+
+    <div class="product-detail__main">
+
+        <!-- تصاویر کتاب -->
+        <section class="product-gallery">
+
+            <div class="product-gallery__thumbnails">
+                <img
+                    src="{{ book.images.first.image_file.url }}"
+                    class="product-gallery__thumbnail active"
+                    alt="{{ book.images.first.caption }}"
+                >
+
+                {% for image in book.images.all %}
+                    <img
+                        src="{{ image.image.url }}"
+                        class="product-gallery__thumbnail"
+                        alt="{{ book }}"
+                    >
+                {% endfor %}
+            </div>
+
+            <div class="product-gallery__preview">
+                <img
+                    src="{{ book.images.first.image_file.url }}"
+                    id="main-product-image"
+                    alt="{{ book }}"
+                >
+            </div>
+
+        </section>
+
+        <!-- اطلاعات کتاب -->
+        <section class="product-info">
+
+            <span class="product-info__category">
+                {{ book.category.name }}
+            </span>
+
+            <h1 class="product-info__title">
+                {{ book }}
+            </h1>
+
+            <p class="product-info__author">
+                نویسنده: {{ book.writer }}
+            </p>
+
+            <div class="product-info__rating">
+                <span>★★★★★</span>
+                <small>۴.۸ از ۵ (۵۳ نظر)</small>
+            </div>
+
+            <div class="product-info__divider"></div>
+
+            <div class="product-info__price">
+                <span>{{ book.new_price|floatformat:"-2"|intcomma }}</span>
+                <small>تومان</small>
+            </div>
+
+            <p class="product-info__availability">
+                {% if book.quantity > 0 %}
+                <span class="availability-dot"></span>
+                موجود در انبار
+                {% else %}
+                ناموجود
+                {% endif %}
+            </p>
+
+            <div class="product-info__quantity">
+                <label for="quantity">تعداد:</label>
+                <input
+                    type="number"
+                    id="quantity"
+                    min="1"
+                    value="1"
+                >
+            </div>
+
+            <div class="product-info__actions">
+                <button class="product-info__add-cart" type="button">
+                    افزودن به سبد خرید
+                </button>
+
+                <svg class="product-info__like" data-csrf="{{ csrf_token }}" data-url="{% url 'shop:like_action' book.id %}"
+                     width="30" height="30" viewBox="0 0 24 24" {% if request.user in book.liked_by.all %} fill="#fff" {% else %} fill="#e53935" {% endif %} stroke="#e53935" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+            </div>
+
+            <div class="product-info__features">
+                <p>✓ ارسال سریع به سراسر کشور</p>
+                <p>✓ تضمین اصالت و سلامت کتاب</p>
+                <p>✓ پشتیبانی و پاسخ‌گویی</p>
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- توضیحات و مشخصات -->
+    <section class="product-description">
+
+        <h2>معرفی و توضیحات کتاب</h2>
+
+        <p>{{ book.description|default:"توضیحاتی برای این کتاب ثبت نشده است." }}</p>
+
+        <div class="product-description__specifications">
+
+            <h3>مشخصات کتاب</h3>
+
+            <div class="specification">
+                <span>عنوان کتاب</span>
+                <span>{{ book }}</span>
+            </div>
+
+            <div class="specification">
+                <span>نویسنده</span>
+                <span>{{ book.writer }}</span>
+            </div>
+
+            <div class="specification">
+                <span>دسته‌بندی</span>
+                <span>{{ book.category.name }}</span>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="{% static 'js/book_detail.js' %}"></script>
+
+{% endblock %}

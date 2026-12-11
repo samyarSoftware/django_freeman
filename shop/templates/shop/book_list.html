@@ -97,7 +97,7 @@
                         <img src="{{ book.images.first.image_file.url }}" alt="{{ book.images.first.caption }}" class="product__image">
                     </div>
 
-                    <h2 class="product__name">{{ book }}</h2>
+                    <h2 class="product__name"><a href="{{ book.get_absolute_url }}">{{ book }}</a></h2>
                     <p class="product__author">{{ book.writer}}</p>
                     <div class="product__rating">★ ۴.۷ <span>(۵۳ نظر)</span></div>
                     <p class="product__price">{{ book.new_price|floatformat:"-2" }}</p>
@@ -120,7 +120,7 @@
     categoryItems.forEach(item => {
         item.addEventListener('click', function (e) {
             e.preventDefault()
-            let url = "{% url 'shop:book_list' %}" + "?category=" + item.getAttribute('data-category');
+            let url = `{% url 'shop:book_list' %}?category=${item.getAttribute('data-category')}`
             fetch(url, {
                 method: 'GET',
                 headers: {
