@@ -95,13 +95,31 @@
     display: flex;
     align-items: center;
     gap: 9px;
-
     color: #334155;
     text-decoration: none;
     font-size: 14px;
     white-space: nowrap;
-
+    position: relative;
     transition: 0.2s;
+}
+
+.header__cart-count {
+    position: absolute;
+    top: -6px;
+    right: 12px;
+
+    width: 17px;
+    height: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e53935;
+    color: #fff;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    border-radius: 50%;
 }
 
 .header__action:hover {

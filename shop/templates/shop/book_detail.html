@@ -9,6 +9,7 @@
 {% block content %}
 
 <main class="product-detail">
+    {% include 'includes/breadcrumb.html' with breadcrumb_title=book %}
 
     <div class="product-detail__main">
 
@@ -88,7 +89,7 @@
             </div>
 
             <div class="product-info__actions">
-                <button class="product-info__add-cart" type="button">
+                <button class="product-info__add-cart" type="button" data-url="{% url 'cart:add_product' book.id %}" data-csrf="{{ csrf_token }}">
                     افزودن به سبد خرید
                 </button>
 

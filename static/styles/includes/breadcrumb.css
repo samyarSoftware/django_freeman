@@ -1,0 +1,27 @@
+.breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 15px;
+    color: var(--purple-dark);
+}
+
+.breadcrumb i {
+    color: #5518ff;
+    font-size: 9px;
+}
+
+.breadcrumb a:hover {
+    color: #5518ff;
+}
+
+@media (max-width: 480px) {
+    .breadcrumb {
+        gap: 8px;
+        margin: 16px 0;
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+}

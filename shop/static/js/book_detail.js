@@ -21,6 +21,8 @@ thumbnails.forEach(thumbnail => {
 });
 
 
+// Like action
+
 const likeBtn = document.querySelector('.product-info__like')
 const url = likeBtn.getAttribute('data-url')
 const csrfToken = likeBtn.getAttribute('data-csrf')
@@ -41,5 +43,26 @@ likeBtn.addEventListener('click', function(){
         else {
             this.setAttribute('fill', '#e53935')
         }
+    })
+})
+
+
+// Add cart
+
+const addCartBtn = document.querySelector('.product-info__add-cart');
+const addCartUrl = addCartBtn.getAttribute('data-url');
+const djangoCsrfToken = addCartBtn.getAttribute('data-csrf')
+
+addCartBtn.addEventListener('click', function(){
+    fetch(addCartUrl, {
+        method: 'POST',
+        headers: {
+            'Content-type': 'application/json',
+            'X-CSRFToken': djangoCsrfToken
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.querySelector('.header__cart-count').innerHTML = data.cart_length;
     })
 })
