@@ -13,8 +13,11 @@ class Cart:
         product_id = str(product.id)
         if product_id not in self.cart:
             self.cart[product_id] = {'quantity': 1, 'price': float(product.new_price)}
-        else:
-            self.cart[product_id]['quantity'] += 1
+        self.save()
+
+    def increase(self, product):
+        product_id = str(product.id)
+        self.cart[product_id]['quantity'] += 1
         self.save()
 
     def decrease(self, product):
@@ -35,6 +38,12 @@ class Cart:
         total_price = sum(item['quantity'] * item['price'] for item in self.cart.values())
         return total_price
 
+    def get_product_total_price(self, product):
+        product_id = str(product.id)
+        if product_id in self.cart:
+            return self.cart[product_id]['quantity'] * self.cart[product_id]['price']
+        return 0
+
     def __len__(self):
         return sum(item['quantity'] for item in self.cart.values())
 
@@ -48,7 +57,7 @@ class Cart:
         for product in products:
             copied_cart[str(product.id)]['product'] = product
         for item in copied_cart.values():
-            item['total_price'] = item['price'] * item['quantity']
+            item['product_total_price'] = item['price'] * item['quantity']
             yield item
 
     def save(self):

@@ -129,16 +129,47 @@
 .product-info__quantity {
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin-top: 25px;
+    gap: 12px;
 }
 
-.product-info__quantity input {
-    width: 75px;
-    padding: 9px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
+.quantity-control {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    width: 130px;
+    height: 42px;
+}
+
+.quantity-control__btn {
+    width: 40px;
+    height: 100%;
+    border: none;
+    background: #f5f5f5;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.quantity-control__btn:hover {
+    background: #e9e9e9;
+}
+
+.product-info__quantity--num {
+    width: 50px;
+    height: 100%;
+    text-align: center;
+    border: none;
+    outline: none;
     font-size: 15px;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.product-info__quantity--num::-webkit-inner-spin-button,
+.product-info__quantity--num::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
 
 .product-info__actions {

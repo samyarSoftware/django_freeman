@@ -65,7 +65,7 @@
             <div class="product-info__divider"></div>
 
             <div class="product-info__price">
-                <span>{{ book.new_price|floatformat:"-2"|intcomma }}</span>
+                <span>{{ book.new_price|intcomma }}</span>
                 <small>تومان</small>
             </div>
 
@@ -77,16 +77,6 @@
                 ناموجود
                 {% endif %}
             </p>
-
-            <div class="product-info__quantity">
-                <label for="quantity">تعداد:</label>
-                <input
-                    type="number"
-                    id="quantity"
-                    min="1"
-                    value="1"
-                >
-            </div>
 
             <div class="product-info__actions">
                 <button class="product-info__add-cart" type="button" data-url="{% url 'cart:add_product' book.id %}" data-csrf="{{ csrf_token }}">

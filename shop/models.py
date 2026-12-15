@@ -32,7 +32,7 @@ class Book(models.Model):
     category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name="books", verbose_name="دسته بندی")
     quantity = models.PositiveIntegerField(default=0, verbose_name="موجودیت")
     price = models.PositiveIntegerField(default=0, verbose_name="قیمت")
-    discount = models.DecimalField(max_digits=4, decimal_places=2, null=True, blank=True, verbose_name="تخفیف")
+    discount = models.DecimalField(max_digits=2, decimal_places=0, null=True, blank=True, verbose_name="تخفیف")
     liked_by = models.ManyToManyField(User, related_name='favorites', blank=True, verbose_name="لایک شده توسط")
     is_active = models.BooleanField(default=False, verbose_name="فعال")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="ایجاد شده در")

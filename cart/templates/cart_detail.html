@@ -1,0 +1,182 @@
+{% extends "parent/base.html" %}
+{% load static %}
+{% load humanize %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'styles/cart_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<main class="cart-page">
+
+    <h1 class="cart-page__title">
+        سبد خرید شما
+    </h1>
+
+    {% if cart %}
+
+    <div class="cart-layout">
+
+        <!-- Cart Products -->
+
+        <section class="cart-items" id="cart-items">
+
+            {% for item in cart %}
+
+            <article
+                class="cart-item"
+                data-price="{{ item.price }}"
+                data-product-id="{{ item.product.id }}" 
+                data-url="{% url 'cart:update_quantity' %}"
+                data-csrf="{{ csrf_token }}"
+            >
+
+                <div class="cart-item__image">
+                    <img
+                        src="{{ item.product.images.first.image_file.url }}"
+                        alt="{{ item.product }}"
+                    >
+                </div>
+
+                <div class="cart-item__info">
+
+                    <h2 class="cart-item__title">
+                        {{ item.product }}
+                    </h2>
+
+                    <p class="cart-item__author">
+                        نویسنده: {{ item.product.writer }}
+                    </p>
+
+                    <p class="cart-item__price">
+                        {{ item.price|floatformat:'-1'|intcomma }} تومان
+                    </p>
+
+                    <div class="cart-item__controls">
+
+                        <div class="quantity-control">
+
+                            <button
+                                type="button"
+                                class="quantity-control__plus"
+                                aria-label="افزایش تعداد"
+                            >+</button>
+
+                            <input
+                                type="number"
+                                class="quantity-control__input"
+                                value="{{ item.quantity }}"
+                                min="1"
+                                readonly
+                            >
+
+                            <button
+                                type="button"
+                                class="quantity-control__minus"
+                                aria-label="کاهش تعداد"
+                            >−</button>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="cart-item__remove"
+                            data-url="{% url 'cart:remove_product' item.product.id %}"
+                            data-csrf="{{ csrf_token }}"
+                        >
+                            حذف محصول
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="cart-item__total">
+                    <span class="cart-item__total-value">
+                        {{ item.product_total_price }}
+                    </span>
+                    <small>تومان</small>
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </section>
+
+
+        <!-- Cart Summary -->
+
+        <aside class="cart-summary">
+
+            <h2 class="cart-summary__title">
+                خلاصه سفارش
+            </h2>
+
+            <div class="cart-summary__row">
+                <span>تعداد محصولات</span>
+                <span id="cart-count">{{ cart|length }}</span>
+            </div>
+
+            <div class="cart-summary__row">
+                <span>مجموع قیمت</span>
+                <span id="cart-subtotal">۰</span>
+            </div>
+
+            <div class="cart-summary__row">
+                <span>هزینه ارسال</span>
+                <span>محاسبه بعداً</span>
+            </div>
+
+            <div class="cart-summary__divider"></div>
+
+            <div class="cart-summary__final">
+                <span>مبلغ نهایی</span>
+                <span id="cart-total">{{ cart.get_total_price|floatformat:'-1'|intcomma }}</span>
+            </div>
+
+            <button
+                type="button"
+                class="cart-summary__checkout"
+            >
+                ادامه فرایند خرید
+            </button>
+
+            <a href="{% url 'shop:book_list' %}"
+               class="cart-summary__continue">
+                ادامه خرید و مشاهده کتاب‌ها
+            </a>
+
+        </aside>
+
+    </div>
+
+    {% else %}
+
+    <section class="cart-empty">
+
+        <div class="cart-empty__icon">🛒</div>
+
+        <h2>سبد خرید شما خالی است!</h2>
+
+        <p>
+            هنوز کتابی به سبد خرید خود اضافه نکرده‌اید.
+        </p>
+
+        <a
+            href="{% url 'shop:book_list' %}"
+            class="cart-summary__checkout"
+        >
+            مشاهده کتاب‌ها
+        </a>
+
+    </section>
+
+    {% endif %}
+
+</main>
+
+
+<script src="{% static 'js/cart_detail.js' %}"></script>
+
+{% endblock %}

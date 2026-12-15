@@ -1,5 +1,6 @@
 {% extends 'parent/base.html' %}
 {% load static %}
+{% load humanize %}
 {% load book_tags %}
 {% block title %}لیست محصولات {% endblock %}
 
@@ -97,8 +98,7 @@
                     <h2 class="product__name"><a href="{{ book.get_absolute_url }}">{{ book }}</a></h2>
                     <p class="product__author">{{ book.writer}}</p>
                     <div class="product__rating">★ ۴.۷ <span>(۵۳ نظر)</span></div>
-                    <p class="product__price">{{ book.new_price|floatformat:"-2" }}</p>
-                    <button class="product__button">افزودن به سبد خرید</button>
+                    <p class="product__price">{{ book.new_price|intcomma }}</p>
                 </article>
             {% endfor %}
             </div>
@@ -128,7 +128,6 @@
             .then(data => {
                 productsSegment.innerHTML = '';
                 productsSegment.innerHTML = data
-
             })
         });
     })

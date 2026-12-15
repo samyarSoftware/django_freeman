@@ -46,12 +46,12 @@ likeBtn.addEventListener('click', function(){
     })
 })
 
-
 // Add cart
 
 const addCartBtn = document.querySelector('.product-info__add-cart');
 const addCartUrl = addCartBtn.getAttribute('data-url');
 const djangoCsrfToken = addCartBtn.getAttribute('data-csrf')
+const cartCount = document.querySelector('.header__cart-count');
 
 addCartBtn.addEventListener('click', function(){
     fetch(addCartUrl, {
@@ -63,6 +63,6 @@ addCartBtn.addEventListener('click', function(){
     })
     .then(response => response.json())
     .then(data => {
-        document.querySelector('.header__cart-count').innerHTML = data.cart_length;
+        cartCount.innerHTML = data.cart_length;
     })
 })
