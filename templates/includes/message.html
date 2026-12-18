@@ -1,0 +1,70 @@
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'styles/includes/message.css' %}">
+
+{% if messages %}
+
+<!-- Messages SVG Icons -->
+<svg width="0" height="0" style="position: absolute;">
+    <symbol id="icon-success" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" fill="#dcfce7"/>
+        <path
+            d="M7.5 12L10.5 15L16.5 9"
+            fill="none"
+            stroke="#16a34a"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        />
+    </symbol>
+
+    <symbol id="icon-error" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" fill="#fee2e2"/>
+        <path
+            d="M8.5 8.5L15.5 15.5M15.5 8.5L8.5 15.5"
+            fill="none"
+            stroke="#dc2626"
+            stroke-width="2"
+            stroke-linecap="round"
+        />
+    </symbol>
+
+    <symbol id="icon-warning" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" fill="#fef3c7"/>
+        <path
+            d="M12 7V13"
+            fill="none"
+            stroke="#d97706"
+            stroke-width="2"
+            stroke-linecap="round"
+        />
+        <circle cx="12" cy="16.5" r="1" fill="#d97706"/>
+    </symbol>
+
+    <symbol id="icon-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" fill="#dbeafe"/>
+        <path
+            d="M12 11V16"
+            fill="none"
+            stroke="#2563eb"
+            stroke-width="2"
+            stroke-linecap="round"
+        />
+        <circle cx="12" cy="8" r="1" fill="#2563eb"/>
+    </symbol>
+</svg>
+
+<!-- Messages -->
+<div class="messages">
+    {% for message in messages %}
+    <div class="message message--{{ message.tags }}">
+        <svg class="message__icon" width="28" height="28" aria-hidden="true">
+            <use href="#icon-{{ message.tags }}"></use>
+        </svg>
+        <span class="message__text">
+        {{ message }}
+        </span>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}

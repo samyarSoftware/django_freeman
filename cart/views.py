@@ -29,8 +29,10 @@ def update_quantity(request):
     cart = Cart(request)
     if action == 'increase':
         cart.increase(product)
-    else:
+    elif action == 'decrease':
         cart.decrease(product)
+    else:
+        return JsonResponse({'error': 'unexpected value!'})
     return JsonResponse({
         'cart_length': len(cart),
         'product_count': cart.cart[str(product_id)]['quantity'],

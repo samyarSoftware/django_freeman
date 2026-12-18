@@ -1,0 +1,80 @@
+{% extends "parent/base.html" %}
+{% load static %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="login">
+
+    <header class="login__header">
+        <div class="login__logo">📚</div>
+
+        <h1 class="login__title">
+            به کتاب‌فروشی خوش آمدید
+        </h1>
+
+        <p class="login__description">
+            برای ورود به حساب کاربری خود اطلاعات را وارد کنید.
+        </p>
+    </header>
+
+    <form class="login__form" method="post" action="{% url 'accounts:login' %}">
+
+        {% csrf_token %}
+
+        <div class="login__group">
+            <label class="login__label" for="email">
+                شماره موبایل یا ایمیل
+            </label>
+
+            <input
+                class="login__input"
+                type="text"
+                name="username"
+                id="email"
+                placeholder="شماره موبایل یا ایمیل خود را وارد کنید"
+                required
+            >
+        </div>
+
+        <div class="login__group">
+            <label class="login__label" for="password">
+                رمز عبور
+            </label>
+
+            <input
+                class="login__input"
+                type="password"
+                name="password"
+                id="password"
+                placeholder="رمز عبور خود را وارد کنید"
+                required
+            >
+        </div>
+
+        <div class="login__options">
+            <label class="login__remember">
+                <input type="checkbox">
+                مرا به خاطر بسپار
+            </label>
+
+            <a href="#" class="login__link">
+                فراموشی رمز عبور؟
+            </a>
+        </div>
+
+        <button type="submit" class="login__button">
+            ورود به حساب کاربری
+        </button>
+
+    </form>
+
+    <div class="login__footer">
+        حساب کاربری ندارید؟
+        <a href="#">ثبت‌نام کنید</a>
+    </div>
+
+</main>
+
+{% endblock %}
