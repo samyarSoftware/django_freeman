@@ -2,10 +2,14 @@ from django.shortcuts import render, get_object_or_404
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.http import JsonResponse
 from django.contrib.auth.decorators import login_required
+from django.views.generic.base import TemplateView
 from django.views.generic.detail import DetailView
 from .models import Book, Category
 
-# Create your views here.
+
+class HomeView(TemplateView):
+    template_name = "shop/home.html"
+
 
 def book_list_view(request):
     books = Book.actives.select_related('category')

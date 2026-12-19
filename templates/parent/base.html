@@ -14,7 +14,9 @@
 </head>
 
 <body>
-    {% include 'includes/message.html' %}
+    {% if messages %}
+        {% include 'includes/messages.html' %}
+    {% endif %}
     {% include 'includes/header.html' %}
     {% block content %}{% endblock %}
     {% include 'includes/footer.html' %}

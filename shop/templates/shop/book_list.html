@@ -125,9 +125,9 @@
                 }
             })
             .then(response => response.text())
-            .then(data => {
+            .then(html => {
                 productsSegment.innerHTML = '';
-                productsSegment.innerHTML = data
+                productsSegment.innerHTML = html;
             })
         });
     })

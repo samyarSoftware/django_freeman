@@ -143,3 +143,11 @@ AUTHENTICATION_BACKENDS = ['accounts.authentication.EmailOrPhoneBackend']
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+
+# Authentication URLs
+
+LOGIN_URL = 'accounts:login'
+
+LOGIN_REDIRECT_URL = 'shop:home'
+
+LOGOUT_REDIRECT_URL = 'shop:home'

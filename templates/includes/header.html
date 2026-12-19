@@ -38,17 +38,21 @@
             </a>
 
             <!-- User Profile -->
-
+            {% if request.user.is_authenticated %}
             <a href="/account" class="header__action">
-
                 <svg viewBox="0 0 24 24">
                     <circle cx="12" cy="8" r="4"/>
                     <path d="M4 21a8 8 0 0 1 16 0"/>
                 </svg>
-
                 <span>حساب کاربری</span>
-
             </a>
+            <form action="{% url 'accounts:logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+            {% else %}
+            <a href="{% url 'accounts:login' %}">Login</a>
+            {% endif %}
 
         </div>
 
@@ -60,9 +64,9 @@
 
         <div class="header__nav-container">
 
-            <a href="/">صفحه اصلی</a>
-            <a href="/products">همه محصولات</a>
-            <a href="/categories">دسته‌بندی‌ها</a>
+            <a href="{% url 'shop:home' %}">صفحه اصلی</a>
+            <a href="{% url 'shop:book_list' %}">همه محصولات</a>
+            <a href="#">دسته‌بندی‌ها</a>
             <a href="/about">درباره ما</a>
             <a href="/contact">تماس با ما</a>
 

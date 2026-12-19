@@ -1,0 +1,167 @@
+{% extends 'parent/base.html' %}
+{% load static %}
+
+{% block title %}ثبت‌نام | فروشگاه کتاب{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/register.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<main class="register-page">
+
+    <section class="register">
+
+        <header class="register__header">
+
+            <div class="register__logo">📚</div>
+
+            <h1 class="register__title">
+                ایجاد حساب کاربری
+            </h1>
+
+            <p class="register__description">
+                برای عضویت در فروشگاه، اطلاعات خود را وارد کنید.
+            </p>
+
+        </header>
+
+        <form class="register__form" method="post">
+
+            {% csrf_token %}
+
+            <div class="register__row">
+
+                <div class="register__group">
+                    <label class="register__label" for="first_name">
+                        نام <span class="register__optional">(اختیاری)</span>
+                    </label>
+
+                    <input
+                        class="register__input"
+                        type="text"
+                        name="first_name"
+                        id="first_name"
+                        placeholder="نام شما"
+                        autocomplete="given-name"
+                    >
+                    {% if form.name.errors %}
+                    <span class="error">{{ form.name.errors }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="register__group">
+                    <label class="register__label" for="last_name">
+                        نام خانوادگی <span class="register__optional">(اختیاری)</span>
+                    </label>
+
+                    <input
+                        class="register__input"
+                        type="text"
+                        name="last_name"
+                        id="last_name"
+                        placeholder="نام خانوادگی"
+                        autocomplete="family-name"
+                    >
+                    {% if form.family.errors %}
+                    <span class="error">{{ form.family.errors }}</span>
+                    {% endif %}
+                </div>
+
+            </div>
+
+            <div class="register__group">
+                <label class="register__label" for="phone">
+                    شماره تلفن
+                </label>
+
+                <input
+                    class="register__input"
+                    type="tel"
+                    name="phone"
+                    id="phone"
+                    placeholder="09123456789"
+                    autocomplete="tel"
+                    required
+                >
+            {% if form.phone.errors %}
+            <span class="error">{{ form.phone.errors }}</span>
+            {% endif %}
+            </div>
+
+            <div class="register__group">
+                <label class="register__label" for="email">
+                    ایمیل
+                </label>
+
+                <input
+                    class="register__input"
+                    type="email"
+                    name="email"
+                    id="email"
+                    placeholder="example@gmail.com"
+                    autocomplete="email"
+                    required
+                >
+            {% if form.email.errors %}
+            <span class="error">{{ form.email.errors }}</span>
+            {% endif %}
+            </div>
+
+            <div class="register__group">
+                <label class="register__label" for="password">
+                    رمز عبور
+                </label>
+
+                <input
+                    class="register__input"
+                    type="password"
+                    name="password"
+                    id="password"
+                    placeholder="رمز عبور خود را وارد کنید"
+                    autocomplete="new-password"
+                    required
+                >
+            {% if form.password.errors %}
+            <span class="error">{{ form.password.errors }}</span>
+            {% endif %}
+            </div>
+
+            <div class="register__group">
+                <label class="register__label" for="confirm_password">
+                    تکرار رمز عبور
+                </label>
+
+                <input
+                    class="register__input"
+                    type="password"
+                    name="confirm_password"
+                    id="confirm_password"
+                    placeholder="رمز عبور را مجدداً وارد کنید"
+                    autocomplete="new-password"
+                    required
+                >
+            {% if form.confirm_password.errors %}
+            <span class="error">{{ form.confirm_password.errors }}</span>
+            {% endif %}
+            </div>
+
+            <button type="submit" class="register__button">
+                ثبت‌نام
+            </button>
+
+        </form>
+
+        <div class="register__footer">
+            قبلاً ثبت‌نام کرده‌اید؟
+            <a href="{% url 'accounts:login' %}" class="register__link">
+                وارد شوید
+            </a>
+        </div>
+
+    </section>
+
+</main>
+
+{% endblock %}

@@ -1,11 +1,18 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
+from django.core.validators import RegexValidator
 
-# Create your models here.
+
 class User(AbstractUser):
-    first_name = models.CharField(max_length=200)
-    last_name = models.CharField(max_length=200)
-    phone = models.CharField(max_length=12, unique=True)
+    username = None
+    first_name = models.CharField(max_length=200, null=True, blank=True)
+    last_name = models.CharField(max_length=200, null=True, blank=True)
+    phone = models.CharField(max_length=12, unique=True, null=True, validators=[RegexValidator(
+                                     regex=r'^(09\d{9})',
+                                     message='شماره تلفن معتبر نیست.',
+                                     code='invalid_phone',
+                                 )
+                             ])
     email = models.EmailField(max_length=200, unique=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
