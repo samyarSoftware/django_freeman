@@ -13,6 +13,9 @@ class Category(models.Model):
     name = models.CharField(max_length=255)
     slug = models.SlugField(max_length=255, blank=True, unique=True, allow_unicode=True)
 
+    def get_absolute_url(self):
+        return reverse('shop:category_product_list', kwargs={'category_slug': self.slug})
+
     def __str__(self):
         return self.name
 

@@ -2,32 +2,27 @@ from django.shortcuts import render, get_object_or_404
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.http import JsonResponse
 from django.contrib.auth.decorators import login_required
-from django.views.generic.base import TemplateView
 from django.views.generic.detail import DetailView
+from django.views.generic.list import ListView
 from .models import Book, Category
 
 
-class HomeView(TemplateView):
-    template_name = "shop/home.html"
+def home_view(request):
+    return render(request, 'shop/home.html')
 
 
 def book_list_view(request):
-    books = Book.actives.select_related('category')
-
-    if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
-        books = Book.objects.filter(category__name=request.GET.get('category'))
-        return render(request, 'shop/ajax_filtered_book.html', {'books': books})
-
-    paginator = Paginator(books, 1)
+    products = Book.actives.all()
+    paginator = Paginator(products, 1)
     page_number = request.GET.get('page')
     try:
-        books = paginator.get_page(page_number)
+        products = paginator.get_page(page_number)
     except PageNotAnInteger:
-        books = paginator.page(1)
+        products = paginator.page(1)
     except EmptyPage:
-        books = paginator.page(paginator.num_pages)
+        products = paginator.page(paginator.num_pages)
 
-    context = {'books': books}
+    context = {'products': products}
     return render(request, 'shop/book_list.html', context)
 
 
@@ -54,3 +49,17 @@ def like_action_view(request, book_id):
         liked = True
 
     return JsonResponse({'liked': liked})
+
+
+class CategoryProductListView(ListView):
+    template_name = "shop/cat_products.html"
+    paginate_by = 1
+    context_object_name = 'products'
+
+    def get_queryset(self):
+        return Book.actives.select_related('category').filter(category__slug=self.kwargs['category_slug'])
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['category'] = get_object_or_404(Category, slug=self.kwargs['category_slug'])
+        return context

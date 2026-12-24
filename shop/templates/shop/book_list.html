@@ -27,7 +27,7 @@
 
                 <ul class="category-list">
                     {% for cat in categories %}
-                        <li><a class="category-item" href="#" data-category="{{ cat.name }}">{{ cat.name }}<span>{% books_count cat.name %}</span></a></li>
+                        <li><a class="category-item" href="{{ cat.get_absolute_url }}" data-category="{{ cat }}">{{ cat.name }}<span>{% books_count cat.name %}</span></a></li>
                     {% endfor %}
                 </ul>
 
@@ -75,12 +75,13 @@
                 </div>
 
                 <div class="products__sort">
-                    <select>
-                        <option>مرتب‌سازی پیش‌فرض</option>
-                        <option>جدیدترین</option>
-                        <option>ارزان‌ترین</option>
-                        <option>گران‌ترین</option>
-                        <option>پرفروش‌ترین</option>
+                    <select class="sorting-box" data-url="{% url 'shop:book_list' %}">
+                        <option class="sorting-option">مرتب‌سازی پیش‌فرض</option>
+                        <option class="sorting-option">جدیدترین</option>
+                        <option class="sorting-option">ارزان‌ترین</option>
+                        <option class="sorting-option">گران‌ترین</option>
+                        <option class="sorting-option">پرفروش‌ترین</option>
+                        <option class="sorting-option">محبوب ترین</option>
                     </select>
                 </div>
 
@@ -89,48 +90,26 @@
 
             <div class="products__grid">
 
-            {% for book in books %}
+            {% for product in products %}
                 <article class="product">
                     <div class="product__cover">
-                        <img src="{{ book.images.first.image_file.url }}" alt="{{ book.images.first.caption }}" class="product__image">
+                        <img src="{{ product.images.first.image_file.url }}" alt="{{ product.images.first.caption }}" class="product__image">
                     </div>
 
-                    <h2 class="product__name"><a href="{{ book.get_absolute_url }}">{{ book }}</a></h2>
-                    <p class="product__author">{{ book.writer}}</p>
+                    <h2 class="product__name"><a href="{{ product.get_absolute_url }}">{{ product }}</a></h2>
+                    <p class="product__author">{{ product.writer}}</p>
                     <div class="product__rating">★ ۴.۷ <span>(۵۳ نظر)</span></div>
-                    <p class="product__price">{{ book.new_price|intcomma }}</p>
+                    <p class="product__price">{{ product.new_price|intcomma }}</p>
                 </article>
             {% endfor %}
             </div>
             <nav class="pagination" id="pagination" aria-label="صفحه‌بندی">
-                {% include 'includes/pagination.html' with page_obj=books %}
+                {% include 'includes/pagination.html' with page_obj=products %}
             </nav>
         </section>
 
     </div>
 
 </main>
-
-<script>
-    productsSegment = document.querySelector('.products__grid');
-    categoryItems = document.querySelectorAll('.category-item');
-    categoryItems.forEach(item => {
-        item.addEventListener('click', function (e) {
-            e.preventDefault()
-            let url = `{% url 'shop:book_list' %}?category=${item.getAttribute('data-category')}`
-            fetch(url, {
-                method: 'GET',
-                headers: {
-                    'X-Requested-With': 'XMLHttpRequest',
-                }
-            })
-            .then(response => response.text())
-            .then(html => {
-                productsSegment.innerHTML = '';
-                productsSegment.innerHTML = html;
-            })
-        });
-    })
-</script>
 
 {% endblock %}

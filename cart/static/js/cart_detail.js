@@ -5,6 +5,7 @@ let minusBtns = document.querySelectorAll('.quantity-control__minus')
 let url = document.querySelector('.cart-item').getAttribute('data-url')
 let csrfToken = document.querySelector('.cart-item').getAttribute('data-csrf')
 const totalPrice = document.querySelector('#cart-total')
+let totalItemsCount = document.querySelector('#cart-count');
 
 minusBtns.forEach(minusBtn => {
     minusBtn.addEventListener('click', function(){
@@ -43,6 +44,7 @@ function updateQuantity(action, productId, currentNumber, productTotalPrice){
         currentNumber.value = data.product_count;
         totalPrice.innerHTML = data.total_price;
         productTotalPrice.innerHTML = data.product_total_price;
+        totalItemsCount.innerHTML = data.cart_length;
     })
 }
 
@@ -65,6 +67,7 @@ removeBtns.forEach(removeBtn => {
             removeBtn.closest('.cart-item').remove();
             document.querySelector('.header__cart-count').innerHTML = data.cart_length;
             totalPrice.innerHTML = data.total_price;
+            totalItemsCount.innerHTML = data.cart_length;
         })
     })
 })

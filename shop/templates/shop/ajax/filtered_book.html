@@ -1,0 +1,13 @@
+{% for product in products %}
+<article class="product">
+    <div class="product__cover">
+        <img src="{{ product.images.first.image_file.url }}" alt="{{ product.images.first.caption }}" class="product__image">
+    </div>
+
+    <h2 class="product__name"><a href="{{ product.get_absolute_url }}">{{ product }}</a></h2>
+    <p class="product__author">{{ product.writer}}</p>
+    <div class="product__rating">★ ۴.۷ <span>(۵۳ نظر)</span></div>
+    <p class="product__price">{{ product.new_price|floatformat:"-2" }}</p>
+    <button class="product__button">افزودن به سبد خرید</button>
+</article>
+{% endfor %}

@@ -1,0 +1,60 @@
+{% extends "parent/base.html" %}
+{% load static %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'styles/cat_products.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <header class="page-header">
+        <h1>کتاب‌های {{ category }}</h1>
+        <p>تمام محصولات موجود در این دسته‌بندی</p>
+    </header>
+
+    <section class="products__grid">
+
+        {% for product in products %}
+
+            <article class="product">
+
+                <div class="product__cover">
+                    {% if product.images.first %}
+                        <img
+                            src="{{ product.images.first.image_file.url }}"
+                            alt="{{ product.images.first.caption }}"
+                            class="product__image"
+                        >
+                    {% endif %}
+                </div>
+
+                <h2 class="product__name">
+                    <a href="{{ product.get_absolute_url }}">
+                        {{ product }}
+                    </a>
+                </h2>
+
+                <p class="product__price">
+                    {{ product.new_price }} تومان
+                </p>
+
+            </article>
+
+        {% empty %}
+
+            <div class="empty-message">
+                محصولی در این دسته‌بندی وجود ندارد.
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+    <nav class="pagination" id="pagination" aria-label="صفحه‌بندی">
+        {% include 'includes/pagination.html' %}
+    </nav>
+
+</div>
+
+{% endblock %}
