@@ -66,9 +66,9 @@
 
             <a href="{% url 'shop:home' %}">صفحه اصلی</a>
             <a href="{% url 'shop:book_list' %}">همه محصولات</a>
-            <a href="#">دسته‌بندی‌ها</a>
-            <a href="/about">درباره ما</a>
-            <a href="/contact">تماس با ما</a>
+            <a href="{% url 'shop:category_list' %}">دسته‌بندی‌ها</a>
+            <a href="{% url 'shop:aboutus' %}">درباره ما</a>
+            <a href="{% url 'shop:contactus' %}">تماس با ما</a>
 
         </div>
 

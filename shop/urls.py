@@ -8,5 +8,8 @@ urlpatterns = [
     path('books/', views.book_list_view, name='book_list'),
     path('book/<int:id>/<str:slug>/', views.BookDetailView.as_view(), name='book_detail'),
     path('like-action/<int:book_id>/', views.like_action_view, name='like_action'),
-    path('<str:category_slug>/', views.CategoryProductListView.as_view(), name='category_product_list'),
+    path('categories/', views.CategoryListView.as_view(), name="category_list"),
+    path('categories/<str:category_slug>/', views.CategoryProductListView.as_view(), name='category_product_list'),
+    path('aboutus/', views.AboutUsView.as_view(), name='aboutus'),
+    path('contactus/', views.ContactUsView.as_view(), name='contactus'),
 ]

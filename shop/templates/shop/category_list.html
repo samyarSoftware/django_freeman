@@ -1,0 +1,48 @@
+{% extends 'parent/base.html' %}
+{% load static %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'styles/category_list.css' %}">
+{% endblock %}
+{% block content %}
+
+<div class="categories-page">
+
+    <header class="categories-header">
+        <h1>دسته‌بندی کتاب‌ها</h1>
+        <p>دسته‌بندی مورد علاقه خود را انتخاب کنید و کتاب‌های آن را مشاهده کنید.</p>
+    </header>
+
+    <section class="categories-grid">
+
+        {% for category in categories %}
+
+            <a href="{{ category.get_absolute_url }}"
+               class="category-card">
+
+                <div class="category-icon">
+                    📚
+                </div>
+
+                <h2>{{ category }}</h2>
+
+                <p>مشاهده کتاب‌های این دسته‌بندی</p>
+
+                <span class="category-arrow">
+                    مشاهده محصولات ←
+                </span>
+
+            </a>
+
+        {% empty %}
+
+            <div class="empty-message">
+                هنوز دسته‌بندی‌ای ایجاد نشده است.
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+</div>
+
+{% endblock %}

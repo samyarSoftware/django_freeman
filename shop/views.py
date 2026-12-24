@@ -2,6 +2,7 @@ from django.shortcuts import render, get_object_or_404
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.http import JsonResponse
 from django.contrib.auth.decorators import login_required
+from django.views.generic import TemplateView
 from django.views.generic.detail import DetailView
 from django.views.generic.list import ListView
 from .models import Book, Category
@@ -63,3 +64,17 @@ class CategoryProductListView(ListView):
         context = super().get_context_data(**kwargs)
         context['category'] = get_object_or_404(Category, slug=self.kwargs['category_slug'])
         return context
+
+
+class CategoryListView(ListView):
+    model = Category
+    template_name = 'shop/category_list.html'
+    context_object_name = 'categories'
+
+
+class AboutUsView(TemplateView):
+    template_name = 'shop/aboutus.html'
+
+
+class ContactUsView(TemplateView):
+    template_name = 'shop/contactus.html'
