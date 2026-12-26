@@ -45,6 +45,7 @@ function updateQuantity(action, productId, currentNumber, productTotalPrice){
         totalPrice.innerHTML = data.total_price;
         productTotalPrice.innerHTML = data.product_total_price;
         totalItemsCount.innerHTML = data.cart_length;
+
     })
 }
 

@@ -47,7 +47,7 @@ class Book(models.Model):
     @property
     def new_price(self):
         if self.discount:
-            return self.price * (100 - self.discount) / 100
+            return self.price * (100 - self.discount) // 100
         return self.price
 
     class Meta:
@@ -95,7 +95,7 @@ class Comment(models.Model):
     body = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-    is_active = models.BooleanField(default=False)
+    is_active = models.BooleanField(default=True)
 
     objects = models.Manager()
     active = ActiveManager()

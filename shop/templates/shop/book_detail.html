@@ -129,6 +129,50 @@
 
     </section>
 
+    <section class="comments">
+
+        <h2 class="comments__title">دیدگاه کاربران</h2>
+
+        <form
+            class="comment-form"
+            action="{% url 'shop:comment' %}"
+            data-csrf="{{ csrf_token }}"
+            data-id="{{ book.id }}"
+            data-slug="{{ book.slug }}"
+        >
+
+            <textarea
+                id="comment-body"
+                name="body"
+                class="comment-form__textarea"
+                placeholder="متن دیدگاه خود را بنویسید..." rows="5"></textarea>
+
+            <span class="error body-hidden-error" id="body-error">{{ form.body.errors }}</span>
+
+            <button type="submit" class="comment-form__submit">
+                ثبت دیدگاه
+            </button>
+        </form>
+
+        <div class="comments__list">
+            {% for comment in comments %}
+                <article class="comment">
+                    <div class="comment__header">
+                        <strong>{{ comment.user }}</strong>
+                        <time>{{ comment.created_at|date:"Y/m/d" }}</time>
+                    </div>
+
+                    <p class="comment__body">{{ comment.body }}</p>
+                </article>
+            {% empty %}
+                <p class="comments__empty">
+                    هنوز دیدگاهی ثبت نشده است.
+                </p>
+            {% endfor %}
+        </div>
+
+    </section>
+
 </main>
 
 <script src="{% static 'js/book_detail.js' %}"></script>

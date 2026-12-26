@@ -243,6 +243,95 @@
     color: #64748b;
 }
 
+
+/* Comments */
+
+.comments {
+    margin-top: 40px;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+}
+
+.comments__title {
+    font-size: 20px;
+    margin-bottom: 24px;
+}
+
+.comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.comment-form__textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 14px;
+    font: inherit;
+    font-size: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    resize: vertical;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.comment-form__textarea:focus {
+    border-color: #2563eb;
+}
+
+.comment-form__submit {
+    align-self: flex-start;
+    padding: 11px 24px;
+    color: #fff;
+    background: #2563eb;
+    border: none;
+    border-radius: 8px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.comment {
+    padding: 20px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.comment__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.comment__header strong {
+    font-size: 14px;
+}
+
+.comment__header time {
+    color: #888;
+    font-size: 12px;
+}
+
+.comment__body {
+    color: #444;
+    font-size: 14px;
+    line-height: 2;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.comments__empty {
+    color: #888;
+    margin-top: 24px;
+}
+
+.body-hidden-error {
+    display: none;
+}
+
+
 @media (max-width: 768px) {
     .product-detail__main {
         grid-template-columns: 1fr;

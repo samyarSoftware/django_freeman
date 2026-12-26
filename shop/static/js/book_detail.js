@@ -66,3 +66,43 @@ addCartBtn.addEventListener('click', function(){
         cartCount.innerHTML = data.cart_length;
     })
 })
+
+
+// Create Comment
+
+const commentForm = document.querySelector('.comment-form');
+const commentlist = document.querySelector('.comments__list');
+
+commentForm.addEventListener('submit', (e) =>{
+    e.preventDefault()
+    fetch(commentForm.action, {
+        method: 'POST',
+        headers: {
+            'Content-type': 'application/json',
+            'X-CSRFToken': commentForm.getAttribute('data-csrf')
+        },
+        body: JSON.stringify({
+            body: document.querySelector('.comment-form__textarea').value,
+            book_id: commentForm.getAttribute('data-id'),
+            book_slug: commentForm.getAttribute('data-slug'),
+        })
+    })
+    .then(response => {
+        if (!response.ok) {
+            return response.json().then(data => {
+                throw data.error;
+            });
+        }
+
+        return response.text()
+    })
+    .then(html => {
+        commentlist.insertAdjacentHTML('afterbegin', html);
+        commentForm.reset();
+    })
+    .catch(error => {
+        const bodyError = document.querySelector('.error')
+        bodyError.classList.remove('body-hidden-error')
+        bodyError.textContent = error.body;
+    });
+})

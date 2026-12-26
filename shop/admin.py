@@ -18,3 +18,7 @@ class ProductAdmin(admin.ModelAdmin):
     list_display = ['vendor', 'name', 'new_price', 'quantity']
     inlines = [ImageInline,]
 
+
+@admin.register(Comment)
+class CommentAdmin(admin.ModelAdmin):
+    list_display = ['user', 'book']

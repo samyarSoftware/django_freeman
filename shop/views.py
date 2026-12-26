@@ -1,11 +1,15 @@
 from django.shortcuts import render, get_object_or_404
+from django.urls import reverse
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.http import JsonResponse
 from django.contrib.auth.decorators import login_required
-from django.views.generic import TemplateView
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.views.generic import TemplateView, CreateView
 from django.views.generic.detail import DetailView
 from django.views.generic.list import ListView
-from .models import Book, Category
+from .models import Book, Category, Comment
+from .forms import CommentForm
+import json
 
 
 def home_view(request):
@@ -36,6 +40,7 @@ class BookDetailView(DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['book'] = self.object
+        context['comments'] = Comment.active.filter(book__id=self.object.id)
         return context
 
 
@@ -70,6 +75,21 @@ class CategoryListView(ListView):
     model = Category
     template_name = 'shop/category_list.html'
     context_object_name = 'categories'
+
+
+def comment_view(request):
+    if request.method == 'POST':
+        data = json.loads(request.body)
+        form = CommentForm(data)
+        if form.is_valid():
+            comment = form.save(commit=False)
+            comment.user = request.user
+            comment.book = get_object_or_404(Book, id=data['book_id'])
+            comment.save()
+            return render(request, "shop/ajax/new_comment.html", {'comment': comment})
+
+        return JsonResponse({'error': form.errors}, status=400)
+    return JsonResponse({'message': 'invalid request method'}, status=405)
 
 
 class AboutUsView(TemplateView):
